@@ -62,7 +62,7 @@ R.E.P.O. 0.5.4**, а XR-библиотеки под Unity 6 — из архив�
 `tools/package/make_release.py` (Python 3, nothing to install) makes both zips of a release from scratch:
 
 ```sh
-python3 tools/package/make_release.py alpha.7
+python3 tools/package/make_release.py alpha.1
 ```
 
 - `dist/RepoXR-repo0.5.4-alpha.1.zip`: RepoXR alone, as a Thunderstore-style package (manifest, icon, README,
@@ -84,7 +84,7 @@ To build the XR libraries yourself too, you need a Unity 6 project with the XR p
 player. repo-quest-vr's Quest project is one: after a Quest build it is `~/RepoQuest/work/unity/REPOQuest`.
 
 ```sh
-python3 tools/package/make_release.py alpha.7 --unity-project ~/RepoQuest/work/unity/REPOQuest --game ~/RepoQuest/game --dotnet ~/.dotnet10/dotnet
+python3 tools/package/make_release.py alpha.1 --unity-project ~/RepoQuest/work/unity/REPOQuest --game ~/RepoQuest/game --dotnet ~/.dotnet10/dotnet
 ```
 
 [`tools/xr-deps/build.py`](tools/xr-deps/build.py) compiles each XR package again with the arguments Unity used, for
@@ -94,7 +94,7 @@ Windows and against the PC game's DLLs; the native OpenXR DLLs come from the pro
 Checked: with the original alpha 6 DLL, the all-in-one zip comes out byte for byte as the R.E.P.O. 0.5.0 alpha 6 package (SHA-256 6063f8fb…).
 Keep the R.E.P.O. 0.5.0 alpha 6 package and its zips on GitHub: this script and repo-quest-vr's `scripts/prepare-repoxr.sh` take the
 Unity 6 XR libraries from there by URL and SHA-256. New releases, pre-releases or not, change nothing for them.
-· **По-русски:** `python3 tools/package/make_release.py alpha.7` собирает оба архива релиза с нуля: BepInEx — с GitHub,
+· **По-русски:** `python3 tools/package/make_release.py alpha.1` собирает оба архива релиза с нуля: BepInEx — с GitHub,
 FixPluginTypesSerialization и неизменные части RepoXR 1.2.3 — с Thunderstore, XR-библиотеки Unity 6 — из релиза alpha 6
 или сами (`--unity-project` с Quest-проектом repo-quest-vr), ваша `RepoXR.dll`. Каждое скачивание проверяется по
 SHA-256. С DLL alpha 6 архив «всё в одном» выходит побайтно как в релизе alpha 6.
