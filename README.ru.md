@@ -205,7 +205,7 @@ Push To Talk). На Quest меню на кнопке ≡, а X выключае�
 Что изменилось в 0.5.0, с чем мы столкнулись, как поставить и какие риски на ПК:
 [docs/repo-0.5.0.ru.md](docs/repo-0.5.0.ru.md).
 
-О проблемах этого форка пишите [сюда](https://github.com/crimecock/RepoXR/issues), а не DaXcess.
+О проблемах этого форка пишите [сюда](https://github.com/Conductor-Soren/RepoXR/issues), а не DaXcess.
 
 Лицензия — GPL-3.0, как у RepoXR. Авторы: RepoXR — DaXcess; настройки 0001–0008 — Dobutsu; порт на 0.5.0 —
 crimecock вместе с Claude.
