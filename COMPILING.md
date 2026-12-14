@@ -1,10 +1,10 @@
 # Compiling
 
-## This fork: R.E.P.O. 0.5.0 · Этот форк
+## This fork: R.E.P.O. 0.5.4 · Этот форк
 
 **Why it differs from DaXcess's way below.** A mod is compiled against the game's own DLLs (its code, Unity, Photon,
 Steamworks). DaXcess's RepoXR downloads them from NuGet, a package server for .NET, but NuGet only has R.E.P.O. 0.4.4
-and Unity 2022. So this fork's `RepoXR.csproj` takes them from **your installed R.E.P.O. 0.5.0**, and the XR libraries
+and Unity 2022. So this fork's `RepoXR.csproj` takes them from **your installed R.E.P.O. 0.5.4**, and the XR libraries
 built for Unity 6 from this fork's all-in-one zip unpacked in the game folder. From NuGet it only downloads BepInEx,
 CustomDiscoverStateLib (an optional mod RepoXR works with) and the publicizer (lets the mod use the game's private
 members, as every R.E.P.O. mod does).
@@ -12,19 +12,19 @@ members, as every R.E.P.O. mod does).
 **You need**
 - the [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0) or newer. RepoXR uses C# 14 (`extension`
   blocks); .NET 8 stops with `CS0106`;
-- R.E.P.O. 0.5.0 from Steam, with this fork's `…-all-in-one.zip` from [Releases](https://github.com/crimecock/RepoXR/releases)
+- R.E.P.O. 0.5.4 from Steam, with this fork's `…-all-in-one.zip` from [Releases](https://github.com/Conductor-Soren/RepoXR/releases)
   unpacked into the game folder (as for playing; its `BepInEx/plugins/RepoXR/RuntimeDeps` has the XR libraries);
 - internet the first time (NuGet).
 
 **Steps**
 
 ```sh
-git clone https://github.com/crimecock/RepoXR.git -b repo-0.5.0
+git clone https://github.com/Conductor-Soren/RepoXR.git -b repo-0.5.4
 cd RepoXR
 dotnet build RepoXR.sln -c Release -p:GamePath="C:\Program Files (x86)\Steam\steamapps\common\REPO"
 ```
 
-Without git: the code as a [ZIP](https://github.com/crimecock/RepoXR/archive/refs/heads/repo-0.5.0.zip), unpacked (folder `RepoXR-repo-0.5.0`). `GamePath` is the folder with
+Without git: the code as a [ZIP](https://github.com/Conductor-Soren/RepoXR/archive/refs/heads/repo-0.5.4.zip), unpacked (folder `RepoXR-repo-0.5.4`). `GamePath` is the folder with
 `REPO.exe` and `REPO_Data` (Steam → R.E.P.O. → Properties → Installed Files → Browse); without it the default Steam
 folder is used.
 
@@ -49,7 +49,7 @@ version may lay out a few methods differently, with the same logic.
 
 **По-русски.** Мод компилируется по DLL самой игры. RepoXR от DaXcess скачивает их из NuGet (сервер пакетов для .NET),
 но там только R.E.P.O. 0.4.4 и Unity 2022, поэтому `RepoXR.csproj` этого форка берёт их из **вашей установленной
-R.E.P.O. 0.5.0**, а XR-библиотеки под Unity 6 — из архива «всё в одном», распакованного в папку игры. Из NuGet
+R.E.P.O. 0.5.4**, а XR-библиотеки под Unity 6 — из архива «всё в одном», распакованного в папку игры. Из NuGet
 скачиваются только BepInEx, CustomDiscoverStateLib и publicizer. Нужны [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0)
 или новее (на .NET 8 — ошибки `CS0106`), игра с распакованным архивом «всё в одном» и интернет в первый раз. Команды —
 выше; `GamePath` — папка с `REPO.exe`; архив распакован в другое место — `-p:XRDeps=…`. DLL — в
@@ -65,9 +65,9 @@ R.E.P.O. 0.5.0**, а XR-библиотеки под Unity 6 — из архив�
 python3 tools/package/make_release.py alpha.7
 ```
 
-- `dist/RepoXR-repo0.5.0-alpha.7.zip`: RepoXR alone, as a Thunderstore-style package (manifest, icon, README,
+- `dist/RepoXR-repo0.5.4-alpha.7.zip`: RepoXR alone, as a Thunderstore-style package (manifest, icon, README,
   CHANGELOG) for Gale;
-- `dist/RepoXR-repo0.5.0-alpha.7-all-in-one.zip`: everything to unpack into the game folder.
+- `dist/RepoXR-repo0.5.4-alpha.7-all-in-one.zip`: everything to unpack into the game folder.
 
 What goes in, and from where (every download is checked by SHA-256 and kept in `work/downloads`):
 
@@ -101,12 +101,12 @@ SHA-256. С DLL alpha 6 архив «всё в одном» выходит по�
 
 ### Releasing · Выпуск
 
-A release here: `CHANGELOG.md` `# Unreleased` → `# 1.2.3-repo0.5.0-alpha.N (unofficial fork)`, the README (status,
+A release here: `CHANGELOG.md` `# Unreleased` → `# 1.2.3-repo0.5.4-alpha.N (unofficial fork)`, the README (status,
 known issues, the direct link to the new all-in-one zip), `make_release.py alpha.N`, then a GitHub release with tag
-`v1.2.3-repo0.5.0-alpha.N` and both zips. The same code then goes to the Quest build as a patch. The whole checklist
-for both repositories, where each version string lives and what must not break: [releasing.md](https://github.com/crimecock/repo-quest-vr/blob/repo-0.5.0/docs/releasing.md).
+`v1.2.3-repo0.5.4-alpha.N` and both zips. The same code then goes to the Quest build as a patch. The whole checklist
+for both repositories, where each version string lives and what must not break: [releasing.md](https://github.com/crimecock/repo-quest-vr/blob/repo-0.5.4/docs/releasing.md).
 · Выпуск: журнал, README (прямая ссылка на новый архив), `make_release.py alpha.N`, релиз с тегом и двумя архивами;
-потом тот же код идёт в сборку Quest патчем. Полный список для обеих реп — [releasing.ru.md](https://github.com/crimecock/repo-quest-vr/blob/repo-0.5.0/docs/releasing.ru.md).
+потом тот же код идёт в сборку Quest патчем. Полный список для обеих реп — [releasing.ru.md](https://github.com/crimecock/repo-quest-vr/blob/repo-0.5.4/docs/releasing.ru.md).
 
 The rest of this file is DaXcess's original guide for RepoXR on R.E.P.O. 0.4.4.
 
