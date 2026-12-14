@@ -8,8 +8,8 @@
         <LangVersion>latest</LangVersion>
         <Title>RepoXR</Title>
         <Copyright>Copyright (c) DaXcess 2026</Copyright>
-        <PackageProjectUrl>https://github.com/DaXcess/RepoXR</PackageProjectUrl>
-        <RepositoryUrl>https://github.com/DaXcess/RepoXR</RepositoryUrl>
+        <PackageProjectUrl>https://github.com/Conductor-Soren/RepoXR</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/Conductor-Soren/RepoXR</RepositoryUrl>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageLicenseFile>LICENSE</PackageLicenseFile>
         <Nullable>enable</Nullable>
@@ -30,7 +30,7 @@
     </PropertyGroup>
 
     <!--
-        R.E.P.O. 0.5.0 port: the game's code, Unity 6, Photon, Steamworks and the XR packages come from your game folder
+        R.E.P.O. 0.5.4 port: the game's code, Unity 6, Photon, Steamworks and the XR packages come from your game folder
         (with this fork's all-in-one zip unpacked in it), not from NuGet, which only has R.E.P.O. 0.4.4 and Unity 2022:
             dotnet build RepoXR.sln -c Release -p:GamePath="C:\Program Files (x86)\Steam\steamapps\common\REPO"
         XRDeps: the XR packages built for Unity 6 (BepInEx/plugins/RepoXR/RuntimeDeps of the all-in-one zip).
@@ -58,7 +58,7 @@
         </Reference>
     </ItemDefinitionGroup>
 
-    <!-- R.E.P.O. 0.5.0 (Unity 6000.3.17f1) from the game folder -->
+    <!-- R.E.P.O. 0.5.4 (Unity 6) from the game folder -->
     <ItemGroup>
         <Reference Include="$(GameManaged)/Assembly-CSharp.dll" Publicize="true" />
         <Reference Include="$(GameManaged)/Assembly-CSharp-firstpass.dll" Publicize="true" />
