@@ -1,14 +1,13 @@
-# RepoXR для R.E.P.O. 0.5.0 (неофициальный форк)
+# RepoXR для R.E.P.O. 0.5.4 (неофициальный форк)
 
 [English](README.md) · **Русский**
 
 Это форк [RepoXR](https://github.com/DaXcess/RepoXR) от DaXcess — VR-мода для R.E.P.O. с полным 6DoF, руками и
-управлением движениями. Официальный RepoXR 1.2.3 поддерживает игру до 0.4.4. Здесь он перенесён на **R.E.P.O. 0.5.0**
-(обновление на Unity 6), ветка `repo-0.5.0`.
+управлением движениями. Официальный RepoXR 1.2.3 поддерживает игру до 0.4.4. Здесь он перенесён на **R.E.P.O. 0.5.4** (Unity 6), ветка `repo-0.5.4`.
 
 - **Quest 3, автономно.** Тот же код собирается в APK проектом
   [repo-quest-vr](https://github.com/crimecock/repo-quest-vr). Всё работает, как и на ПК.
-- **ПК (BepInEx).** Релиз в [Releases](https://github.com/crimecock/RepoXR/releases) — **играется в VR на Windows**
+- **ПК (BepInEx).** Релиз в [Releases](https://github.com/Conductor-Soren/RepoXR/releases) — **играется в VR на Windows**
   (SteamVR, Virtual Desktop; контроллеры Quest): меню, уровни, магазин, захват, пушки, хлыст, лазание в кувырке,
   мультиплеер.
 
@@ -41,7 +40,7 @@
 
 ## Установка на ПК
 
-**Нужно:** R.E.P.O. 0.5.0 в [Steam](https://store.steampowered.com/app/3241660/REPO/) (Windows), VR-шлем для ПК и
+**Нужно:** R.E.P.O. 0.5.4 в [Steam](https://store.steampowered.com/app/3241660/REPO/) (Windows), VR-шлем для ПК и
 его программа на ПК — для Quest: [Meta Horizon Link](https://www.meta.com/help/quest/1517439565442928/) (Link / Air Link) или [Virtual Desktop](https://www.vrdesktop.net/);
 другие шлемы: [SteamVR](https://store.steampowered.com/app/250820/SteamVR/). Больше ничего: BepInEx — в архиве.
 
@@ -52,7 +51,7 @@
    Если раньше там стоял RepoXR 1.2.3, сначала удалите `BepInEx/plugins/RepoXR` и `BepInEx/patchers/RepoXR`.
 4. Включите шлем и его программу на ПК: Meta Quest Link / Air Link, Virtual Desktop или SteamVR.
 5. Запустите R.E.P.O. из Steam. Если в шлеме черно, добавьте параметр запуска `-force-d3d11`.
-6. Что-то не так? Приложите `BepInEx/LogOutput.log` к [issue](https://github.com/crimecock/RepoXR/issues).
+6. Что-то не так? Приложите `BepInEx/LogOutput.log` к [issue](https://github.com/Conductor-Soren/RepoXR/issues).
 
 Другие способы установки (Gale), запуск в VR и риски:
 [docs/repo-0.5.0.ru.md](docs/repo-0.5.0.ru.md).
@@ -79,9 +78,9 @@ R.E.P.O. 0.4.4 и Unity 2022, поэтому этот форк берёт их �
    .NET 8 останавливается с ошибками `CS0106`.
 2. **Сначала установите мод обычным способом** ([выше](#установка-на-пк)): сборке нужны ещё XR-библиотеки Unity 6 из
    архива «всё в одном» (`BepInEx/plugins/RepoXR/RuntimeDeps` в папке игры).
-3. **Скачайте код** через git или [ZIP-архивом](https://github.com/crimecock/RepoXR/archive/refs/heads/repo-0.5.0.zip) (распакуется в `RepoXR-repo-0.5.0`):
+3. **Скачайте код** через git или [ZIP-архивом](https://github.com/Conductor-Soren/RepoXR/archive/refs/heads/repo-0.5.4.zip) (распакуется в `RepoXR-repo-0.5.0`):
    ```sh
-   git clone https://github.com/crimecock/RepoXR.git -b repo-0.5.0
+   git clone https://github.com/Conductor-Soren/RepoXR.git -b repo-0.5.4
    cd RepoXR
    ```
 4. **Соберите.** `GamePath` — папка игры (где `REPO.exe` и `REPO_Data`); интернет нужен один раз — скачать из NuGet
