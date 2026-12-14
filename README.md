@@ -67,8 +67,7 @@ the version you are running.
 его программа на ПК — для Quest: [Meta Horizon Link](https://www.meta.com/help/quest/1517439565442928/) (Link / Air Link) или [Virtual Desktop](https://www.vrdesktop.net/);
 другие шлемы: [SteamVR](https://store.steampowered.com/app/250820/SteamVR/). Больше ничего: BepInEx — в архиве.
 
-1. Скачайте самый новый архив «всё в одном»: сейчас **alpha 6** — [RepoXR-repo0.5.4-alpha.6-all-in-one.zip](https://github.com/Conductor-Soren/RepoXR/releases/download/v1.2.3-repo0.5.4-alpha.6/RepoXR-repo0.5.4-alpha.6-all-in-one.zip)
-   (все версии — [релизы](https://github.com/Conductor-Soren/RepoXR/releases)).
+1. Скачайте архив «всё в одном» со страницы [релизов](https://github.com/Conductor-Soren/RepoXR/releases). **Релиз для версии 0.5.4 пока не опубликован.**
 2. Откройте папку игры: Steam → R.E.P.O. → Свойства → Установленные файлы → Обзор (папка с `REPO.exe`).
 3. Распакуйте туда весь архив. В нём BepInEx, FixPluginTypesSerialization и RepoXR — больше ничего ставить не нужно.
    Если раньше там стоял RepoXR 1.2.3, сначала удалите `BepInEx/plugins/RepoXR` и `BepInEx/patchers/RepoXR`.
@@ -100,7 +99,7 @@ but NuGet only has R.E.P.O. 0.4.4 and Unity 2022, so this fork takes them from *
    the Unity 6 XR libraries from the all-in-one zip (`BepInEx/plugins/RepoXR/RuntimeDeps` in the game folder).
 3. **Get the code** with git, or as a [ZIP](https://github.com/Conductor-Soren/RepoXR/archive/refs/heads/repo-0.5.4.zip) (unpacks to `RepoXR-repo-0.5.4`):
    ```sh
-   git clone https://github.com/crimecock/RepoXR.git -b repo-0.5.0
+   git clone https://github.com/Conductor-Soren/RepoXR.git -b repo-0.5.4
    cd RepoXR
    ```
 4. **Build.** `GamePath` is the game folder (the one with `REPO.exe` and `REPO_Data`); the internet is needed once, for
@@ -251,7 +250,7 @@ mutes · на Quest меню на ≡, X — микрофон ([Quest controls](
 
 ## Related · Связанные проекты
 
-- **[crimecock/repo-quest-vr](https://github.com/crimecock/repo-quest-vr)** (branch `repo-0.5.4`): the standalone
+- **[crimecock/repo-quest-vr](https://github.com/crimecock/repo-quest-vr)** (branch `repo-0.5.0`): the standalone
   Quest 3 build of R.E.P.O. 0.5.0 with this RepoXR, built from your own copy of the game · сборка R.E.P.O. 0.5.0 для
   Quest 3 без ПК с этим RepoXR, из вашей копии игры. [Controls on Quest](https://github.com/crimecock/repo-quest-vr/blob/repo-0.5.0/docs/controls.md) ·
   [управление на Quest](https://github.com/crimecock/repo-quest-vr/blob/repo-0.5.0/docs/controls.ru.md).
