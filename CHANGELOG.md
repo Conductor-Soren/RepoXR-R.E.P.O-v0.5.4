@@ -1,4 +1,10 @@
-# Unreleased (unofficial fork)
+# Unreleased (R.E.P.O. 0.5.4 port)
+
+**Compatibility and packaging**:
+- The active branch targets R.E.P.O. 0.5.4 / Unity 6.
+- Release packaging now uses `repo0.5.4` archive names and identifies R.E.P.O. 0.5.4 in the package manifest and all-in-one installer.
+
+# Historical port work: R.E.P.O. 0.5.0
 
 **Changes**:
 - Builds from a clone: `RepoXR.csproj` takes R.E.P.O. 0.5.0, Unity 6, Photon and Steamworks from your game folder
