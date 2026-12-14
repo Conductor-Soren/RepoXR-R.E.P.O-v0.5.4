@@ -44,8 +44,7 @@
 его программа на ПК — для Quest: [Meta Horizon Link](https://www.meta.com/help/quest/1517439565442928/) (Link / Air Link) или [Virtual Desktop](https://www.vrdesktop.net/);
 другие шлемы: [SteamVR](https://store.steampowered.com/app/250820/SteamVR/). Больше ничего: BepInEx — в архиве.
 
-1. Скачайте самый новый архив «всё в одном»: сейчас **alpha 6** — [RepoXR-repo0.5.0-alpha.6-all-in-one.zip](https://github.com/crimecock/RepoXR/releases/download/v1.2.3-repo0.5.0-alpha.6/RepoXR-repo0.5.0-alpha.6-all-in-one.zip)
-   (все версии — [релизы](https://github.com/crimecock/RepoXR/releases)).
+1. Скачайте архив «всё в одном» со страницы [релизов](https://github.com/Conductor-Soren/RepoXR/releases). **Релиз для версии 0.5.4 пока не опубликован.**
 2. Откройте папку игры: Steam → R.E.P.O. → Свойства → Установленные файлы → Обзор (папка с `REPO.exe`).
 3. Распакуйте туда весь архив. В нём BepInEx, FixPluginTypesSerialization и RepoXR — больше ничего ставить не нужно.
    Если раньше там стоял RepoXR 1.2.3, сначала удалите `BepInEx/plugins/RepoXR` и `BepInEx/patchers/RepoXR`.
@@ -78,7 +77,7 @@ R.E.P.O. 0.4.4 и Unity 2022, поэтому этот форк берёт их �
    .NET 8 останавливается с ошибками `CS0106`.
 2. **Сначала установите мод обычным способом** ([выше](#установка-на-пк)): сборке нужны ещё XR-библиотеки Unity 6 из
    архива «всё в одном» (`BepInEx/plugins/RepoXR/RuntimeDeps` в папке игры).
-3. **Скачайте код** через git или [ZIP-архивом](https://github.com/Conductor-Soren/RepoXR/archive/refs/heads/repo-0.5.4.zip) (распакуется в `RepoXR-repo-0.5.0`):
+3. **Скачайте код** через git или [ZIP-архивом](https://github.com/Conductor-Soren/RepoXR/archive/refs/heads/repo-0.5.4.zip) (распакуется в `RepoXR-repo-0.5.4`):
    ```sh
    git clone https://github.com/Conductor-Soren/RepoXR.git -b repo-0.5.4
    cd RepoXR
@@ -127,7 +126,7 @@ R.E.P.O. 0.4.4 и Unity 2022, поэтому этот форк берёт их �
 Совет: хлыст бросает, только когда что-то поймал; чувствительность — в *VR Settings → Input → Whip Sideways / Crack
 Sensitivity*.
 
-Нашли что-то? Приложите `BepInEx/LogOutput.log` к [issue](https://github.com/crimecock/RepoXR/issues).
+Нашли что-то? Приложите `BepInEx/LogOutput.log` к [issue](https://github.com/Conductor-Soren/RepoXR/issues).
 
 **Главные исправления**
 
