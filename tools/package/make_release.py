@@ -9,7 +9,7 @@ package for Gale) and RepoXR-repo0.5.4-<version>-all-in-one.zip (to unpack into 
 --game            packages that was built once for a player (repo-quest-vr's Quest project: ~/RepoQuest/work/unity/
 --dotnet          REPOQuest), against the PC game (the folder with REPO_Data); dotnet with a C# compiler (default:
                   dotnet on PATH). The native OpenXR DLLs come from the project's OpenXR package then.
-                  Without these, the XR libraries are taken from this fork's alpha 6 release (checked by SHA-256).
+                  Without these, the XR libraries are taken from the original R.E.P.O. 0.5.0 alpha 6 package (checked by SHA-256).
 --downloads       where downloads are kept (default work/downloads)
 --out             where the zips go (default dist)
 
@@ -137,7 +137,7 @@ def main():
         alpha6 = fetch("alpha6", a.downloads)
         managed = {n: read(alpha6, f"BepInEx/plugins/RepoXR/RuntimeDeps/{n}") for n in XR_MANAGED}
         natives = {n: read(alpha6, f"BepInEx/patchers/RepoXR/RuntimeDeps/{n}") for n in XR_NATIVE}
-        print("XR libraries: from this fork's alpha 6 release")
+        print("XR libraries: from the original R.E.P.O. 0.5.0 alpha 6 package")
 
     addressables = sorted(n for n in upstream.namelist()
                           if n.startswith("BepInEx/plugins/RepoXR/Addressables/") and not n.endswith("/"))
