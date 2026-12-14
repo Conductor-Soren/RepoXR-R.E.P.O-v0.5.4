@@ -65,9 +65,9 @@ R.E.P.O. 0.5.4**, а XR-библиотеки под Unity 6 — из архив�
 python3 tools/package/make_release.py alpha.7
 ```
 
-- `dist/RepoXR-repo0.5.4-alpha.7.zip`: RepoXR alone, as a Thunderstore-style package (manifest, icon, README,
+- `dist/RepoXR-repo0.5.4-alpha.1.zip`: RepoXR alone, as a Thunderstore-style package (manifest, icon, README,
   CHANGELOG) for Gale;
-- `dist/RepoXR-repo0.5.4-alpha.7-all-in-one.zip`: everything to unpack into the game folder.
+- `dist/RepoXR-repo0.5.4-alpha.1-all-in-one.zip`: everything to unpack into the game folder.
 
 What goes in, and from where (every download is checked by SHA-256 and kept in `work/downloads`):
 
