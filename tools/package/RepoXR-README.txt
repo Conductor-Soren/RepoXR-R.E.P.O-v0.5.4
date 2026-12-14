@@ -13,12 +13,12 @@ Unpack everything into the R.E.P.O. folder (next to REPO.exe; Steam -> R.E.P.O. 
 - Problems: attach BepInEx/LogOutput.log to https://github.com/Conductor-Soren/RepoXR/issues (not to DaXcess).
 - Uninstall: delete winhttp.dll, doorstop_config.ini, .doorstop_version and the BepInEx folder.
 Details, ways to start in VR (SteamVR, Meta Quest Link, Virtual Desktop) and risks:
-https://github.com/Conductor-Soren/RepoXR/blob/repo-0.5.4/docs/repo-0.5.4.md
+https://github.com/Conductor-Soren/RepoXR/blob/repo-0.5.4/docs/repo-0.5.0.md
 
 RU
 Распакуйте всё в папку R.E.P.O. (рядом с REPO.exe; Steam -> R.E.P.O. -> Свойства -> Установленные файлы ->
 Обзор), подключите шлем и запустите игру из Steam. Больше ничего ставить не нужно.
-- Внутри: BepInEx 5.4.23 (BepInExPack), FixPluginTypesSerialization 1.1.1 (DaXcess) и RepoXR для 0.5.0.
+- Внутри: BepInEx 5.4.23 (BepInExPack), FixPluginTypesSerialization 1.1.1 (DaXcess) и RepoXR для 0.5.4.
 - Если там уже стоят другой BepInEx или RepoXR 1.2.3, сначала удалите BepInEx/plugins/RepoXR и
   BepInEx/patchers/RepoXR. Не используйте вместе с профилем RepoXR в менеджере модов.
 - Обновление старой установки: снова распакуйте этот архив в папку игры с заменой файлов; ваши настройки
@@ -27,7 +27,7 @@ RU
 - Проблемы: прикладывайте BepInEx/LogOutput.log в https://github.com/Conductor-Soren/RepoXR/issues (не DaXcess).
 - Удаление: удалите winhttp.dll, doorstop_config.ini, .doorstop_version и папку BepInEx.
 Подробности, способы запуска в VR (SteamVR, Meta Quest Link, Virtual Desktop) и риски:
-https://github.com/Conductor-Soren/RepoXR/blob/repo-0.5.4/docs/repo-0.5.4.ru.md
+https://github.com/Conductor-Soren/RepoXR/blob/repo-0.5.4/docs/repo-0.5.0.ru.md
 
 Third-party components / Сторонние компоненты
 - BepInEx 5.4.23 (with HarmonyX, MonoMod, Mono.Cecil, Unity Doorstop): LGPL-2.1, https://github.com/BepInEx/BepInEx
