@@ -122,6 +122,9 @@ def main():
     p.add_argument("--downloads", default=os.path.join(ROOT, "work", "downloads"))
     p.add_argument("--out", default=os.path.join(ROOT, "dist"))
     a = p.parse_args()
+    # Keep the Thunderstore package version unique and aligned with this fork's release.
+    # Example: 1.2.3-repo0.5.4-alpha.1
+    MANIFEST["version_number"] = f"1.2.3-repo0.5.4-{a.version}"
     if not os.path.exists(a.dll):
         die(f"{a.dll} not found: build RepoXR first (COMPILING.md) or pass --dll")
     if bool(a.unity_project) != bool(a.game):
