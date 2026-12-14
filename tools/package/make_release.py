@@ -1,5 +1,5 @@
-"""The release zips of this fork from scratch: RepoXR-repo0.5.0-<version>.zip (RepoXR alone, a Thunderstore-style
-package for Gale) and RepoXR-repo0.5.0-<version>-all-in-one.zip (to unpack into the game folder).
+"""The release zips of this fork from scratch: RepoXR-repo0.5.4-<version>.zip (RepoXR alone, a Thunderstore-style
+package for Gale) and RepoXR-repo0.5.4-<version>-all-in-one.zip (to unpack into the game folder).
 
     python3 tools/package/make_release.py <version> [--dll <RepoXR.dll>] [--unity-project <dir> --game <dir>]
 
@@ -43,10 +43,10 @@ XR_NATIVE = ["UnityOpenXR.dll", "openxr_loader.dll"]
 STAMP = (2026, 10, 30, 0, 0, 0)
 MANIFEST = {
     "name": "RepoXR",
-    "description": "Unofficial port of RepoXR 1.2.3 to R.E.P.O. 0.5.0 (Unity 6): plays in VR on PC",
+    "description": "Unofficial port of RepoXR 1.2.3 to R.E.P.O. 0.5.4 (Unity 6): plays in VR on PC",
     "version_number": "1.2.3",
     "dependencies": ["BepInEx-BepInExPack-5.4.2305", "DaXcess-FixPluginTypesSerialization-1.1.1"],
-    "website_url": "https://github.com/crimecock/RepoXR",
+    "website_url": "https://github.com/Conductor-Soren/RepoXR",
 }
 
 
@@ -175,8 +175,8 @@ def main():
         *repoxr[3:],
     ]
     os.makedirs(a.out, exist_ok=True)
-    write_zip(os.path.join(a.out, f"RepoXR-repo0.5.0-{a.version}.zip"), package)
-    write_zip(os.path.join(a.out, f"RepoXR-repo0.5.0-{a.version}-all-in-one.zip"), all_in_one)
+    write_zip(os.path.join(a.out, f"RepoXR-repo0.5.4-{a.version}.zip"), package)
+    write_zip(os.path.join(a.out, f"RepoXR-repo0.5.4-{a.version}-all-in-one.zip"), all_in_one)
 
 
 if __name__ == "__main__":
