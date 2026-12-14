@@ -77,7 +77,7 @@ What goes in, and from where (every download is checked by SHA-256 and kept in `
 | BepInEx 5.4.23.5 (all-in-one only) | [BepInEx's GitHub release](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5) | the mod loader; 5.4.23.5 fixes its log under Unity 6 |
 | FixPluginTypesSerialization 1.1.1 (all-in-one only) | [DaXcess's package on Thunderstore](https://thunderstore.io/c/repo/p/DaXcess/FixPluginTypesSerialization/) | lets Unity see the mod's serializable types; works on Unity 6000.3 |
 | `RepoXR.Preload.dll`, `repoxrassets`, `Addressables/` | [DaXcess's RepoXR 1.2.3 on Thunderstore](https://thunderstore.io/c/repo/p/DaXcess/RepoXR/) | unchanged: the preloader, RepoXR's asset bundle and translations |
-| Unity 6 XR libraries (`RuntimeDeps`) and `UnityOpenXR.dll`, `openxr_loader.dll` | this fork's alpha 6 release, or built yourself (below) | RepoXR 1.2.3 ships Unity 2022 ones, which do not load in Unity 6 |
+| Unity 6 XR libraries (`RuntimeDeps`) and `UnityOpenXR.dll`, `openxr_loader.dll` | the existing R.E.P.O. 0.5.0 alpha 6 package from the original port, or built yourself (below) | RepoXR 1.2.3 ships Unity 2022 ones, which do not load in Unity 6 |
 | `LICENSE`, `README.md`, `CHANGELOG.md`, `RepoXR-README.txt` | this repository | |
 
 To build the XR libraries yourself too, you need a Unity 6 project with the XR packages that was built once for a
@@ -91,8 +91,8 @@ python3 tools/package/make_release.py alpha.7 --unity-project ~/RepoQuest/work/u
 Windows and against the PC game's DLLs; the native OpenXR DLLs come from the project's OpenXR package (1.14.3,
 `Runtime/windows/x64` and `RuntimeLoaders/windows/x64`).
 
-Checked: with alpha 6's DLL, the all-in-one zip comes out byte for byte as the alpha 6 release (SHA-256 6063f8fb…).
-Keep the alpha 6 release and its zips on GitHub: this script and repo-quest-vr's `scripts/prepare-repoxr.sh` take the
+Checked: with the original alpha 6 DLL, the all-in-one zip comes out byte for byte as the R.E.P.O. 0.5.0 alpha 6 package (SHA-256 6063f8fb…).
+Keep the R.E.P.O. 0.5.0 alpha 6 package and its zips on GitHub: this script and repo-quest-vr's `scripts/prepare-repoxr.sh` take the
 Unity 6 XR libraries from there by URL and SHA-256. New releases, pre-releases or not, change nothing for them.
 · **По-русски:** `python3 tools/package/make_release.py alpha.7` собирает оба архива релиза с нуля: BepInEx — с GitHub,
 FixPluginTypesSerialization и неизменные части RepoXR 1.2.3 — с Thunderstore, XR-библиотеки Unity 6 — из релиза alpha 6
