@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Linq;
 using RepoXR.Assets;
 using RepoXR.Managers;
@@ -218,12 +218,37 @@ public class GameHud : MonoBehaviour
         var upgrades = StatsUI.instance.GetComponent<SemiUI>();
         var level = LevelUI.instance.GetComponent<SemiUI>();
 
-        goal.transform.SetParent(VRSession.Instance.Player.Rig.infoHud, false);
-        haul.transform.SetParent(VRSession.Instance.Player.Rig.infoHud, false);
-        health.transform.SetParent(VRSession.Instance.Player.Rig.infoHud, false);
-        energy.transform.SetParent(VRSession.Instance.Player.Rig.infoHud, false);
-        upgrades.transform.SetParent(VRSession.Instance.Player.Rig.infoHud, false);
-        level.transform.SetParent(VRSession.Instance.Player.Rig.infoHud, false);
+        var infoHud = VRSession.Instance.Player.Rig.infoHud;
+        var rig = VRSession.Instance.Player.Rig;
+
+        // Keep upgrades on the head-mounted info HUD.
+        upgrades.transform.SetParent(infoHud, false);
+
+        // Mount the player stats directly to the left hand. Move the panel
+        // farther across the flashlight so it sits on the outside/right side.
+        var leftWristHud = CreateWristCanvas(
+            "VR Left Wrist HUD",
+            rig.leftHandTip,
+            new Vector2(260f, 150f),
+            new Vector3(0.11f, -0.045f, 0.055f),
+            20,
+            infoHud.gameObject.layer);
+
+        // There is no usable right-hand tip in this rig, so mount to the right
+        // arm target and offset inward toward the player's body.
+        var rightWristHud = CreateWristCanvas(
+            "VR Right Wrist HUD",
+            rig.rightArmTarget,
+            new Vector2(240f, 110f),
+            new Vector3(0.02f, 0.005f, 0.055f),
+            21,
+            infoHud.gameObject.layer);
+
+        health.transform.SetParent(leftWristHud, false);
+        energy.transform.SetParent(leftWristHud, false);
+        level.transform.SetParent(leftWristHud, false);
+        haul.transform.SetParent(rightWristHud, false);
+        goal.transform.SetParent(rightWristHud, false);
 
         goal.DisableScanlines();
         haul.DisableScanlines();
@@ -232,11 +257,56 @@ public class GameHud : MonoBehaviour
         upgrades.DisableScanlines();
         level.DisableScanlines();
         
-        goal.SetUIAnchoredPosition(new Vector2(0, -30));
-        haul.SetUIAnchoredPosition(Vector2.zero);
-        health.SetUIAnchoredPosition(new Vector2(30, 0));
-        energy.SetUIAnchoredPosition(new Vector2(30, -30));
+        // Keep both existing readouts vertically stacked on the right wrist with extra separation.
+        // Normalize their anchors and pivots first because the original HUD
+        // elements use different RectTransform layouts. Without this, matching
+        // anchoredPosition values can still leave the visible text side by side.
+        SetWristUIPosition(goal, Vector2.zero);
+        SetWristUIPosition(haul, new Vector2(0f, -45f));
+        health.SetUIAnchoredPosition(new Vector2(0, 35));
+        energy.SetUIAnchoredPosition(new Vector2(0, -5));
         upgrades.SetUIAnchoredPosition(new Vector2(50, 50));
-        level.SetUIAnchoredPosition(new Vector2(50, 50));
+        level.SetUIAnchoredPosition(new Vector2(0, -45));
     }
+    private static void SetWristUIPosition(SemiUI ui, Vector2 anchoredPosition)
+    {
+        var rect = ui.GetComponent<RectTransform>();
+        rect.anchorMin = new Vector2(0.5f, 0.5f);
+        rect.anchorMax = new Vector2(0.5f, 0.5f);
+        rect.pivot = new Vector2(0.5f, 0.5f);
+
+        ui.SetUIAnchoredPosition(anchoredPosition);
+        rect.anchoredPosition = anchoredPosition;
+    }
+
+    private static RectTransform CreateWristCanvas(
+        string objectName,
+        Transform wristAnchor,
+        Vector2 size,
+        Vector3 localPosition,
+        int sortingOrder,
+        int layer)
+    {
+        var canvasObject = new GameObject(objectName, typeof(RectTransform), typeof(Canvas))
+        {
+            layer = layer
+        };
+
+        var canvas = canvasObject.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.WorldSpace;
+        canvas.overrideSorting = true;
+        canvas.sortingOrder = sortingOrder;
+
+        var rect = canvasObject.GetComponent<RectTransform>();
+        rect.SetParent(wristAnchor, false);
+        rect.localPosition = localPosition;
+        rect.localRotation = Quaternion.identity;
+        rect.localScale = Vector3.one * 0.001f;
+        rect.sizeDelta = size;
+        rect.pivot = new Vector2(0.5f, 0.5f);
+
+        return rect;
+    }
+
+
 }

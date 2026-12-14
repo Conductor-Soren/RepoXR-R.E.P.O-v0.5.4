@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
@@ -102,57 +102,64 @@ internal static class PhysGrabberPatches
     }
 
     /// <summary>
-    /// Make the object turning input use the controller inputs instead of mouse inputs
+    /// Use the VR Rotation action in place of the game's mouse/gamepad look input.
+    /// R.E.P.O. 0.5.4 reads this input in PhysGrabber.ObjectTurnAccelerationGet,
+    /// which then feeds the game's existing mass, sensitivity, and rotation calculations.
     /// </summary>
-    [HarmonyPatch(typeof(PhysGrabber), nameof(PhysGrabber.ObjectTurning))]
+    [HarmonyPatch(typeof(PhysGrabber), "ObjectTurnAccelerationGet")]
     [HarmonyTranspiler]
-    private static IEnumerable<CodeInstruction> ObjectTurningPatches(IEnumerable<CodeInstruction> instructions)
+    private static IEnumerable<CodeInstruction> ObjectTurnAccelerationPatches(IEnumerable<CodeInstruction> instructions)
     {
         return new CodeMatcher(instructions)
-            // Use VR controls for rotation instead of mouse inputs
-            // R.E.P.O. 0.5.0: x = SemiFunc.InputMouseX() * sensitivity; y = SemiFunc.InputMouseY() * sensitivity (8 instructions)
-            .MatchForward(false, new CodeMatch(OpCodes.Call, Method(typeof(SemiFunc), nameof(SemiFunc.InputMouseX))))
-            .RemoveInstructions(8)
-            .Insert(
-                // TESTER: Check these operands in Debug vs Release builds
-                new CodeInstruction(OpCodes.Ldloca_S, Plugin.GameDebugBuild ? 13 : 5), // Mouse X
-                new CodeInstruction(OpCodes.Ldloca_S, Plugin.GameDebugBuild ? 14 : 6), // Mouse Y
-                new CodeInstruction(OpCodes.Call, Method(typeof(PhysGrabberPatches), nameof(GetRotationInput)))
-            )
+            .MatchForward(false, new CodeMatch(i =>
+                i.opcode == OpCodes.Callvirt &&
+                i.operand is System.Reflection.MethodInfo method &&
+                method.DeclaringType == typeof(InputManager) &&
+                method.Name == "LookInputGet"))
+            .ThrowIfInvalid("PhysGrabber.ObjectTurnAccelerationGet: InputManager.LookInputGet not found")
+            .Advance(1)
+            .Insert(new CodeInstruction(OpCodes.Call,
+                Method(typeof(PhysGrabberPatches), nameof(GetVRRotationInput))))
             .InstructionEnumeration();
     }
 
-    private static void GetRotationInput(out float x, out float y)
+    private static Vector3 GetVRRotationInput(Vector3 gameInput)
     {
-        var input = Actions.Instance["Rotation"].ReadValue<Vector2>();
+        if (!VRSession.InVR)
+            return gameInput;
 
-        x = input.x;
-        y = input.y;
+        var input = Actions.Instance["Rotation"].ReadValue<Vector2>();
+        return new Vector3(input.x, input.y, 0f);
     }
 
     /// <summary>
-    /// Allow a custom override to disable object turning
+    /// Allow a custom override to disable object turning.
+    /// In R.E.P.O. 0.5.4, the rotate-held input check lives in ObjectTurningInputUpdate.
+    /// Filter the InputHold result before it is stored in the local rotate-held variable.
     /// </summary>
-    [HarmonyPatch(typeof(PhysGrabber), nameof(PhysGrabber.ObjectTurning))]
+    [HarmonyPatch(typeof(PhysGrabber), "ObjectTurningInputUpdate")]
     [HarmonyTranspiler]
     private static IEnumerable<CodeInstruction> DisableTurningPatch(IEnumerable<CodeInstruction> instructions)
     {
-        var matcher = new CodeMatcher(instructions)
-            .MatchForward(false, new CodeMatch(OpCodes.Call, Method(typeof(SemiFunc), nameof(SemiFunc.InputHold))))
-            .Advance(1);
-
-        var jmp = matcher.Instruction;
-
-        matcher.Advance(1).InsertAndAdvance(
-            new CodeInstruction(OpCodes.Call, PropertyGetter(typeof(VRSession), nameof(VRSession.Instance))),
-            new CodeInstruction(OpCodes.Callvirt, PropertyGetter(typeof(VRSession), nameof(VRSession.Player))),
-            new CodeInstruction(OpCodes.Ldfld, Field(typeof(VRPlayer), nameof(VRPlayer.disableRotateTimer))),
-            new CodeInstruction(OpCodes.Ldc_R4, 0f),
-            new CodeInstruction(OpCodes.Bgt_Un_S, jmp.operand)
-        );
-
-        return matcher
+        return new CodeMatcher(instructions)
+            .MatchForward(false,
+                new CodeMatch(OpCodes.Call, Method(typeof(SemiFunc), nameof(SemiFunc.InputHold))))
+            .ThrowIfInvalid("PhysGrabber.ObjectTurningInputUpdate: InputHold not found")
+            .Advance(1)
+            .Insert(new CodeInstruction(OpCodes.Call,
+                Method(typeof(PhysGrabberPatches), nameof(AllowRotationInput))))
             .InstructionEnumeration();
+    }
+
+    private static bool AllowRotationInput(bool gameInput)
+    {
+        if (!gameInput)
+            return false;
+
+        if (VRSession.Instance is not { } session)
+            return gameInput;
+
+        return session.Player.disableRotateTimer <= 0f;
     }
 
     /// <summary>

@@ -6,3 +6,17 @@
 /obj
 /bin/work
 /dist
+
+# Build output
+/bin/
+/obj/
+/dist/
+
+# Local game installation / deployment
+/RepoXR/
+
+# Local XR build dependencies
+/RuntimeDeps/
+
+# Downloaded build dependencies
+/work/
